@@ -1,0 +1,21 @@
+[package]
+name = "cell-shift"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT OR Apache-2.0"
+description = "Count occupancy cell-index changes after NVFP4 decode-plus-origin, and count reconstructed rows outside the named grid."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/cell-shift"
+homepage = "https://github.com/SuperInstance/cell-shift"
+keywords = ["nvfp4", "occupancy", "cell"]
+categories = ["science"]
+
+[lib]
+name = "cell_shift"
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
