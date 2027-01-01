@@ -1,6 +1,4 @@
-use cell_shift::{
-    load_observe, measure, CellRule, Layout, Origin, OBSERVE_SHA256,
-};
+use cell_shift::{load_observe, measure, CellRule, Layout, Origin, OBSERVE_SHA256};
 use std::path::PathBuf;
 
 fn tape() -> Vec<cell_shift::Rec> {
@@ -17,7 +15,10 @@ fn corner_positions_alone_unclamped_rematch_1414() {
     assert_eq!(count.layout, Layout::Flat);
     assert_eq!(count.rule, CellRule::Unclamped);
     assert_eq!(count.rows, 20736);
-    assert_ne!(count.cell_index_changed, 0, "a pack that prints 0 shifts fails");
+    assert_ne!(
+        count.cell_index_changed, 0,
+        "a pack that prints 0 shifts fails"
+    );
     assert_eq!(count.cell_index_changed, 1414);
     assert_eq!(count.out_of_grid, 13);
 }
@@ -36,7 +37,13 @@ fn center_positions_alone_unclamped_rematch_1643() {
 #[test]
 fn mixed_pack_unclamped_rematch_3085() {
     let recs = tape();
-    let count = measure(&recs, Origin::CellCorner, Layout::Mixed, CellRule::Unclamped).unwrap();
+    let count = measure(
+        &recs,
+        Origin::CellCorner,
+        Layout::Mixed,
+        CellRule::Unclamped,
+    )
+    .unwrap();
     assert_eq!(count.layout, Layout::Mixed);
     assert_ne!(count.cell_index_changed, 0);
     assert_eq!(count.cell_index_changed, 3085);
@@ -46,10 +53,14 @@ fn mixed_pack_unclamped_rematch_3085() {
 #[test]
 fn occupancy_tile_counts_are_named_beside_unclamped() {
     let recs = tape();
-    let unclamped =
-        measure(&recs, Origin::CellCorner, Layout::Flat, CellRule::Unclamped).unwrap();
-    let occupancy =
-        measure(&recs, Origin::CellCorner, Layout::Flat, CellRule::OccupancyTile).unwrap();
+    let unclamped = measure(&recs, Origin::CellCorner, Layout::Flat, CellRule::Unclamped).unwrap();
+    let occupancy = measure(
+        &recs,
+        Origin::CellCorner,
+        Layout::Flat,
+        CellRule::OccupancyTile,
+    )
+    .unwrap();
     assert_eq!(occupancy.rule, CellRule::OccupancyTile);
     assert_eq!(unclamped.cell_index_changed, 1414);
     assert_eq!(occupancy.cell_index_changed, 1403);
